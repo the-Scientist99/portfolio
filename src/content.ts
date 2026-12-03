@@ -36,7 +36,7 @@ export const profile = {
   name: 'Emir Kardović',
   role: 'Backend Software Engineer',
   location: 'Podgorica, Montenegro',
-  email: 'emirbest1999@gmail.com',
+  email: 'emir.kardovic@proton.me',
   linkedinLabel: 'linkedin.com/in/emir-kardovic',
   linkedinHref: 'https://www.linkedin.com/in/emir-kardovic/',
   resume: './assets/resume.pdf',
@@ -44,8 +44,9 @@ export const profile = {
 
 /** Rendered by System Properties as a Device Manager tree. */
 export const skills: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['Java', 'SQL'] },
-  { group: 'Frameworks', items: ['Spring Boot'] },
+  { group: 'Languages', items: ['Java 8 / 21', 'SQL'] },
+  { group: 'Frameworks', items: ['Spring Boot 2.x / 3.x', 'Hibernate / JPA'] },
+  { group: 'Testing', items: ['JUnit', 'Mockito'] },
   {
     group: 'Cloud (AWS)',
     items: ['SQS', 'SNS', 'ECS', 'Lambda', 'S3', 'CloudWatch'],
@@ -56,12 +57,12 @@ export const skills: { group: string; items: string[] }[] = [
     items: [
       'Microservices',
       'Event-Driven Architecture',
-      'System Integration',
+      'Third-Party API Integration',
       'REST APIs',
     ],
   },
-  { group: 'Tools', items: ['Git', 'Bitbucket'] },
-  { group: 'AI-assisted development', items: ['Claude Code', 'Gemini', 'Junie'] },
+  { group: 'Tools', items: ['Docker', 'Git', 'Bitbucket'] },
+  { group: 'AI coding tools', items: ['Claude Code', 'Gemini', 'Junie'] },
 ]
 
 const ABOUT = `ABOUT ME
@@ -98,12 +99,11 @@ Montenegro.
 const EDUCATION = `EDUCATION
 ${'='.repeat(56)}
 
-University of Montenegro                           2021 - 2023
-M.Sc. studies, Computer Software Engineering
-Coursework completed, thesis in progress
+University of Montenegro                             2021–2023
+M.Sc. coursework completed, Computer Software Engineering
 Podgorica, Montenegro
 
-University of Montenegro                           2018 - 2021
+University of Montenegro                             2018–2021
 B.Sc. in Computer Software Engineering
 Podgorica, Montenegro
 `
@@ -177,9 +177,9 @@ Podgorica, Montenegro             January 2023 – September 2026
   data reliably
 
 * Moved POS processing out of the monolith into a standalone
-  microservice, cutting processing time by 20% and improving
-  deployability and fault isolation; contributed to further
-  extractions as the platform decomposed
+  microservice that deploys and scales independently of the core
+  platform and isolates POS-side failures from it; contributed to
+  further extractions as the platform decomposed
 
 * Shipped features and defect fixes in financial reporting: the
   POS sales and payments feeding every outlet's daily summary,
@@ -193,8 +193,9 @@ Podgorica, Montenegro             January 2023 – September 2026
 
 ${'-'.repeat(56)}
 TECHNOLOGIES
-Java, Spring Boot, AWS (SQS, SNS, ECS, Lambda, S3, CloudWatch),
-MySQL, Git, Bitbucket, REST APIs, Claude
+Java 8/21, Spring Boot 2.x/3.x, Hibernate/JPA, AWS (SQS, SNS, ECS,
+Lambda, S3, CloudWatch), Docker, MySQL, REST APIs, JUnit, Mockito,
+Git, Bitbucket, Claude Code
 `
 
 const CONTACT = `CONTACT
@@ -305,7 +306,8 @@ touch anything on a Friday.</p>
 <p>I took <b>POS processing</b> out of the monolith and into a standalone
 microservice. It was a good first candidate: high volume, a clear domain
 boundary, and the part of the system under the most load. Moving it
-<b>cut processing time by 20%</b>.</p>
+meant POS processing could <b>deploy and scale on its own</b>, and a
+POS-side failure no longer reached the core platform.</p>
 <p>After that I contributed to further extractions as the platform
 continued to decompose — but the POS service is the one I moved.</p>
 
@@ -317,8 +319,6 @@ along them one at a time, with the monolith still serving traffic.</p>
 
 <h2>What improved</h2>
 <ul>
-  <li><b>Throughput.</b> 20% faster POS processing, on the path that
-  carries the most volume.</li>
   <li><b>Deployability.</b> Services ship on their own schedule.</li>
   <li><b>Fault isolation.</b> One service degrading no longer takes the
   platform with it.</li>
